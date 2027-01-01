@@ -188,3 +188,52 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+Widget playersPage() {
+  final players = [
+    {
+      'name': 'علی رضایی',
+      'position': 'دروازه‌بان',
+      'number': '1',
+    },
+    {
+      'name': 'محمد احمدی',
+      'position': 'مدافع',
+      'number': '4',
+    },
+    {
+      'name': 'رضا کریمی',
+      'position': 'هافبک',
+      'number': '8',
+    },
+    {
+      'name': 'امیر حسینی',
+      'position': 'مهاجم',
+      'number': '10',
+    },
+  ];
+
+  return Scaffold(
+    appBar: AppBar(
+      title: const Text('بازیکنان تیم'),
+      backgroundColor: Colors.blue[900],
+    ),
+    body: ListView.builder(
+      itemCount: players.length,
+      itemBuilder: (context, index) {
+        final player = players[index];
+
+        return Card(
+          margin: const EdgeInsets.all(8),
+          child: ListTile(
+            leading: CircleAvatar(
+              child: Text(player['number']!),
+            ),
+            title: Text(player['name']!),
+            subtitle: Text(player['position']!),
+            trailing: const Icon(Icons.sports_soccer),
+          ),
+        );
+      },
+    ),
+  );
+}
