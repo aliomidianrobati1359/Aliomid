@@ -60,8 +60,10 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         body: selectedIndex == 0
-            ? dashboard()
-            : sectionPage(titles[selectedIndex]),
+    ? dashboard()
+    : selectedIndex == 2
+        ? playersPage()
+        : sectionPage(titles[selectedIndex]),
         bottomNavigationBar: NavigationBar(
           selectedIndex: selectedIndex,
           backgroundColor: const Color(0xFF172B55),
